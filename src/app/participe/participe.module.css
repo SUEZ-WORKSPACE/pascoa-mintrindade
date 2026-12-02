@@ -1,0 +1,64 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 64px;
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px var(--margem) 0;
+}
+
+.form {
+  padding: 40px;
+  border-radius: 16px;
+  background: var(--papel-2);
+  border: 1px solid var(--linha);
+}
+
+.lado blockquote {
+  margin: 0 0 32px;
+  padding-left: 24px;
+  border-left: 1px solid var(--ouro);
+}
+
+.lado blockquote p {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.2;
+}
+
+.lado cite {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+.texto {
+  margin: 0 0 24px;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--tinta-2);
+}
+
+.link {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--linha-forte);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--curva);
+}
+
+.link:hover {
+  text-decoration-color: var(--ouro);
+}
+
+@media (max-width: 900px) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .form {
+    padding: 24px;
+  }
+}

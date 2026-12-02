@@ -1,0 +1,181 @@
+/* Hallmark · polish · genre editorial · theme: madrugada (projecto) · signature: a coroa de espinhos 3D
+   critique: cor só nos tokens; títulos Bodoni com opsz robusto; conteúdo visível sem JavaScript */
+/* Madrugada de Páscoa: papel quente e pedra clara, tinta castanho-escura,
+   um acento em ouro (o trompete do livreto). A cor rica fica nas cenas,
+   na coroa 3D e no livro. unslop by @heydamir (CC BY 4.0) guiou estes tokens. */
+:root {
+  --papel: #f7f3ec;
+  --papel-2: #fdfbf7;
+  --pedra: #efe8dc;
+  --pedra-2: #e4dacb;
+  --tinta: #1f1b16;
+  --tinta-2: #5e554a;
+  --tinta-3: #7b7266;
+  --linha: rgb(31 27 22 / 0.09);
+  --linha-forte: rgb(31 27 22 / 0.2);
+  --ouro: #9a6a1c; /* ouro como tinta sobre papel, 4.6:1 */
+  --ouro-claro: #e2b45c; /* ouro sobre as cenas escuras */
+  --noite: #0b0d14;
+  --noite-2: #151826; /* fundo dos cartões dos slides */
+  --leitor: #1d1a16; /* o leitor de música */
+  --branco: #fffdf8; /* o branco mais claro, quente */
+  --tinta-forte: #0f0c09;
+  --veu-forte: color-mix(in srgb, var(--noite) 85%, transparent);
+  --veu: color-mix(in srgb, var(--noite) 60%, transparent);
+  --veu-fraco: color-mix(in srgb, var(--noite) 0%, transparent);
+  --sombra: color-mix(in srgb, var(--tinta) 16%, transparent);
+  --sombra-escura: color-mix(in srgb, var(--noite) 40%, transparent);
+  --selecao: color-mix(in srgb, var(--ouro-claro) 40%, transparent);
+  --ouro-linha: color-mix(in srgb, var(--ouro-claro) 60%, transparent);
+  --luz-linha: color-mix(in srgb, var(--luz) 35%, transparent);
+  --luz-trilho: color-mix(in srgb, var(--luz) 18%, transparent);
+  --papel-veu: color-mix(in srgb, var(--papel) 92%, transparent);
+  --papel-veu-fraco: color-mix(in srgb, var(--papel) 0%, transparent);
+  /* o livro do programa: papel antigo e tinta azul */
+  --livro-papel: #f4ecda;
+  --livro-papel-2: #ebe0c8;
+  --livro-tinta: #1d2556;
+  --livro-azul: #1d2a7a;
+  --livro-ouro: #8a6420;
+  --livro-ouro-2: #b48a3a;
+  --livro-ouro-capa: #e3b45a;
+  --livro-noite: #0b0d26;
+  --livro-noite-2: #1c2266;
+  --livro-foto: #1a1612;
+  --livro-luz-verde: #7fc25a; /* as luzes de palco da capa do livreto */
+  --livro-luz-azul: #5b74ff;
+  --livro-luz-ouro: #f2c97a;
+  --luz: #f4efe4; /* texto sobre as cenas */
+  --luz-2: rgb(244 239 228 / 0.74);
+  --luz-3: rgb(244 239 228 / 0.5);
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --margem: clamp(24px, 4vw, 64px);
+  --topo: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--f-ui), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: lining-nums;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--selecao);
+}
+
+a,
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+/* Títulos: Bodoni Moda, com o tamanho óptico a seguir o tamanho do texto */
+.display {
+  font-family: var(--f-display);
+  /* tamanho óptico fixo e baixo: os traços finos ficam visíveis em qualquer tamanho */
+  font-variation-settings: "opsz" 18;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Revelação ao entrar no ecrã. Só esconde quando há JavaScript (classe .js no html),
+   por isso sem scripts o conteúdo está todo visível. */
+.js [data-revelar] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 900ms var(--curva),
+    transform 900ms var(--curva);
+  transition-delay: var(--atraso, 0ms);
+}
+.js [data-revelar="sim"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- transições entre páginas (React ViewTransition) ---------- */
+::view-transition-old(.pagina-sai) {
+  animation: 260ms var(--curva) both vt-sair;
+}
+::view-transition-new(.pagina-entra) {
+  animation: 520ms var(--curva) 120ms both vt-entrar;
+}
+@keyframes vt-sair {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+::view-transition-group(cabecalho),
+::view-transition-group(leitor) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(cabecalho),
+::view-transition-old(leitor) {
+  display: none;
+}
+::view-transition-new(cabecalho),
+::view-transition-new(leitor) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .js [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bodoni Moda: em todo o lado onde aparece, tamanho óptico robusto para ler bem */
+:root {
+  --f-display-opsz: "opsz" 18;
+}
+[class*="display"],
+h1, h2, h3, blockquote, cite {
+  font-variation-settings: var(--f-display-opsz);
+}

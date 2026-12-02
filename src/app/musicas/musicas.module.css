@@ -1,0 +1,39 @@
+.secao {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+.citacao {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 128px var(--margem) 0;
+}
+
+.citacao blockquote {
+  margin: 0;
+  max-width: 920px;
+  padding-left: 32px;
+  border-left: 1px solid var(--ouro);
+}
+
+.citacao p {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.2;
+}
+
+.citacao cite {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 900px) {
+  .citacao {
+    padding-top: 96px;
+  }
+  .citacao blockquote {
+    padding-left: 20px;
+  }
+}

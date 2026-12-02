@@ -1,0 +1,78 @@
+.cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  align-items: end;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: calc(var(--topo) + 96px) var(--margem) 64px;
+}
+
+.comLado {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.texto {
+  animation: entrar 900ms var(--curva) both;
+}
+
+.lado {
+  min-width: 0;
+  animation: entrar 900ms var(--curva) 160ms both;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.marca {
+  color: var(--ouro);
+  margin-bottom: 24px;
+}
+
+.titulo {
+  margin: 0 0 24px;
+  max-width: 900px;
+  font-size: clamp(48px, 7vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+/* compacta: título e frase lado a lado numa faixa baixa */
+.compacta {
+  padding-top: calc(var(--topo) + 56px);
+  padding-bottom: 40px;
+}
+
+.compacta .titulo {
+  font-size: clamp(40px, 5vw, 72px);
+  margin-bottom: 16px;
+}
+
+.compacta .marca {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .cabeca,
+  .comLado {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: calc(var(--topo) + 48px);
+    padding-bottom: 48px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,13 @@
+# pascoa.mitrindade.ao: site estático (Next.js export)
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2|png|jpg|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType audio/mpeg "access plus 30 days"
+</IfModule>

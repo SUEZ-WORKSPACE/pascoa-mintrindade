@@ -1,0 +1,38 @@
+.envolve {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 144px var(--margem) 128px;
+}
+
+.seguinte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 32px;
+  border-top: 1px solid var(--linha-forte);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.rotulo {
+  font-size: 15px;
+  color: var(--tinta-2);
+}
+
+.titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.seta {
+  color: var(--ouro);
+  transition: transform 300ms var(--curva);
+}
+
+.seguinte:hover .seta {
+  transform: translateX(8px);
+}

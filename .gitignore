@@ -46,3 +46,7 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# hairline: imagens de verificação geradas pelo look.mjs
+/hairline/*.png
+/hairline/*-source.txt

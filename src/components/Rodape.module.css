@@ -1,0 +1,132 @@
+.rodape {
+  background: var(--pedra);
+  border-top: 1px solid var(--linha);
+  padding: 64px var(--margem) 104px; /* espaço para o leitor de música */
+}
+
+.topo,
+.base {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.topo {
+  align-items: flex-start;
+  padding-bottom: 48px;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cruzes {
+  color: var(--ouro);
+  margin-bottom: 8px;
+}
+
+.nome {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nome b {
+  font-weight: 700;
+}
+
+.marca small {
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+}
+
+.links a {
+  color: var(--tinta-2);
+  text-decoration: none;
+  transition: color 160ms var(--curva);
+}
+
+.links a:hover {
+  color: var(--tinta);
+}
+
+.base {
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--linha);
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+.redes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.redes a {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--tinta-2);
+  text-decoration: none;
+  transition:
+    color 160ms var(--curva),
+    background-color 160ms var(--curva);
+}
+
+.redes a:hover {
+  color: var(--tinta);
+  background: color-mix(in srgb, var(--tinta) 6%, transparent);
+}
+
+.creditos {
+  max-width: 1440px;
+  margin: 24px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.creditos a {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--linha-forte);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--curva);
+}
+
+.creditos a:hover {
+  text-decoration-color: var(--ouro);
+}
+
+@media (max-width: 900px) {
+  .rodape {
+    padding-bottom: 112px; /* espaço para o leitor de música */
+  }
+  .topo,
+  .base {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .creditos {
+    flex-direction: column;
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+}

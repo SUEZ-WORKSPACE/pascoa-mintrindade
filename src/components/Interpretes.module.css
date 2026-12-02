@@ -1,0 +1,98 @@
+.secao {
+  padding: 0 var(--margem);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.grelha {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ritmo em escada, como um coro em palco */
+.pessoa:nth-child(2) {
+  margin-top: 48px;
+}
+.pessoa:nth-child(3) {
+  margin-top: 96px;
+}
+.pessoa:nth-child(4) {
+  margin-top: 24px;
+}
+
+.retrato {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 16px 40px var(--sombra);
+  background: var(--noite-2);
+}
+
+.retrato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--veu) 0%, var(--veu-fraco) 30%);
+}
+
+.img {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.cena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.numero {
+  z-index: 1;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 13px;
+  color: var(--luz-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.nome {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nome span {
+  color: var(--ouro);
+}
+
+.bio {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 900px) {
+  .grelha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+  .pessoa:nth-child(n) {
+    margin-top: 0;
+  }
+  .pessoa:nth-child(even) {
+    margin-top: 40px;
+  }
+  .nome {
+    font-size: 22px;
+  }
+}

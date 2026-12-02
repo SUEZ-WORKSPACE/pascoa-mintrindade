@@ -1,0 +1,34 @@
+.figura {
+  position: relative;
+  margin: 0;
+}
+
+.palco {
+  width: 100%;
+  cursor: crosshair;
+  /* as cores da figura vêm do papel e da tinta do site: um traço em quatro pesos */
+  --hairline-stroke: 1.1;
+  --hairline-plate: var(--papel);
+  --hairline-hi: var(--tinta);
+  --hairline-edge: color-mix(in srgb, var(--tinta) 42%, var(--papel));
+  --hairline-mid: color-mix(in srgb, var(--tinta) 26%, var(--papel));
+  --hairline-lo: color-mix(in srgb, var(--tinta) 12%, var(--papel));
+}
+
+.leitura {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--f-display);
+  font-variation-settings: "opsz" 18;
+  font-size: 22px;
+  color: var(--ouro);
+  min-height: 1em;
+}
+
+.legenda {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--tinta-2);
+  text-align: center;
+}

@@ -1,0 +1,32 @@
+.contagem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 600ms var(--curva);
+}
+
+.contagem[data-pronto] {
+  opacity: 1;
+}
+
+.numero {
+  font-family: var(--f-display);
+  font-variation-settings: "opsz" 18;
+  font-size: 48px;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--acento, var(--ouro-claro));
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.texto small {
+  font-size: 13px;
+  opacity: 0.66;
+}

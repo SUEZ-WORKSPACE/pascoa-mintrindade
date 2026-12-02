@@ -1,0 +1,24 @@
+.ritmos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  border-top: 1px solid var(--linha-forte);
+}
+
+.ritmos li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linha);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.1;
+}
+
+.ritmos li:nth-child(odd) {
+  color: var(--tinta);
+}
+
+.ritmos li:nth-child(even) {
+  color: var(--ouro);
+}
